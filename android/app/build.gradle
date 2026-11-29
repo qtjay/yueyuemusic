@@ -137,6 +137,9 @@ android {
     }
     signingConfigs {
         release {
+            // v2 全量签名：Android 7.0+ 校验更快更严格；v1 保留以兼容旧机
+            v2SigningEnabled true
+            v1SigningEnabled true
             // 签名策略：默认使用仓库内置的 debug.keystore（文件固定不变），
             // 保证每次 CI 构建的签名一致，APK 可直接覆盖安装。
             // 如需正式密钥，提供 keystore.properties 或 MYAPP_UPLOAD_* 属性即可自动切换。
@@ -174,13 +177,11 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
-            minifyEnabled enableProguardInReleaseBuilds
-            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-
+            // 只用 signingConfigs.release（内部已按优先级选正式密钥 / 内置测试密钥）
             signingConfig signingConfigs.release
+            minifyEnabled enableProguardInReleaseBuilds
+            shrinkResources enableProguardInReleaseBuilds
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
 

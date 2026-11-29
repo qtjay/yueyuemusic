@@ -44,6 +44,10 @@ buck-out/
 \.buckd/
 *.keystore
 !debug.keystore
+# 正式发布密钥及 base64 副本：绝不进仓库，CI 由 GitHub Secrets 注入
+*.jks
+*.jks.b64
+*.jks.base64
 
 # fastlane
 #
