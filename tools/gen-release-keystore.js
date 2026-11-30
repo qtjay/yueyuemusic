@@ -35,7 +35,19 @@ if (fs.existsSync(KEYSTORE)) {
 }
 
 const javaHome = process.env.JAVA_HOME
-const keytool = javaHome ? path.join(javaHome, 'bin', 'keytool.cmd') : 'keytool'
+const keytool = javaHome
+  ? path.join(javaHome, 'bin', process.platform === 'win32' ? 'keytool.exe' : 'keytool')
+  : (process.platform === 'win32' ? 'keytool.exe' : 'keytool')
+const probe = spawnSync(keytool, ['-help'], { stdio: 'ignore', shell: process.platform === 'win32' })
+if (probe.error || probe.status !== 0) {
+  console.error('✗ 找不到可用的 keytool，请先安装 JDK 17 并设置 JAVA_HOME。')
+  console.error('  本机快速装法（PowerShell）：')
+  console.error("  iwr 'https://api.adoptium.net/v3/binary/latest/17/ga/windows/x64/jdk/hotspot/normal/eclipse' -OutFile \"$env:TEMP\\jdk17.zip\"")
+  console.error('  Expand-Archive "$env:TEMP\\jdk17.zip" "$env:TEMP\\jdk17" -Force')
+  console.error('  $env:JAVA_HOME = (Get-ChildItem "$env:TEMP\\jdk17" -Directory | Select-Object -First 1).FullName')
+  console.error('  然后重新执行本命令。')
+  process.exit(1)
+}
 const args = [
   '-genkeypair', '-v',
   '-keystore', KEYSTORE,
