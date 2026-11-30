@@ -894,7 +894,7 @@ export const NowPlayingView = memo(({ colors, onBack }: {
   useEffect(() => {
     if (activeLine < 0) return
     let y = 0
-    for (let i = 0; i < activeLine; i++) y += (lyricHeights.current[i] ?? 78) + 24
+    for (let i = 0; i < activeLine; i++) y += (lyricHeights.current[i] ?? 66) + 20
     lyricScroll.current?.scrollTo({ y: Math.max(0, y - 60), animated: true })
   }, [activeLine, lines])
   const picUrl = playerState.musicInfo.pic
@@ -1026,7 +1026,7 @@ const styles = StyleSheet.create({
   npName: { fontSize: 22, fontWeight: '600', marginTop: SPACE.md, paddingHorizontal: SPACE.lg, textAlign: 'center' },
   npSinger: { fontSize: 13, marginTop: SPACE.sm, paddingHorizontal: SPACE.lg, textAlign: 'center' },
   npLyric: { flex: 1, width: '100%', marginTop: SPACE.xl, paddingHorizontal: SPACE.xl },
-  // 横屏/竖屏同款：字号与行高均为原 3 倍；不设 numberOfLines，长句自动换行
-  npLyricText: { fontSize: 42, textAlign: 'center', lineHeight: 78, marginBottom: 24 },
+  // 横屏/竖屏同款：字号 36，行高/间距按字号等比缩减；不设 numberOfLines，长句自动换行
+  npLyricText: { fontSize: 36, textAlign: 'center', lineHeight: 66, marginBottom: 20 },
   backBtn: { minHeight: 44, alignSelf: 'flex-start', paddingHorizontal: SPACE.lg, justifyContent: 'center', borderWidth: 1, borderRadius: RADIUS.sm, marginBottom: SPACE.lg },
 })
