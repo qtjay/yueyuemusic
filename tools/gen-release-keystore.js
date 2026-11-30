@@ -38,7 +38,8 @@ const javaHome = process.env.JAVA_HOME
 const keytool = javaHome
   ? path.join(javaHome, 'bin', process.platform === 'win32' ? 'keytool.exe' : 'keytool')
   : (process.platform === 'win32' ? 'keytool.exe' : 'keytool')
-const probe = spawnSync(keytool, ['-help'], { stdio: 'ignore', shell: process.platform === 'win32' })
+// 不启用 shell：Windows 下 shell:true 会把含空格的 -dname 参数拆开，keytool 解析失败
+const probe = spawnSync(keytool, ['-help'], { stdio: 'ignore' })
 if (probe.error || probe.status !== 0) {
   console.error('✗ 找不到可用的 keytool，请先安装 JDK 17 并设置 JAVA_HOME。')
   console.error('  本机快速装法（PowerShell）：')
@@ -58,7 +59,7 @@ const args = [
 ]
 
 console.log('→ 正在生成 RSA 2048 密钥，有效期 10000 天…')
-const result = spawnSync(keytool, args, { stdio: 'inherit', shell: process.platform === 'win32' })
+const result = spawnSync(keytool, args, { stdio: 'inherit' })
 if (result.status !== 0) {
   if (fs.existsSync(KEYSTORE)) fs.unlinkSync(KEYSTORE)
   console.error('✗ keytool 执行失败，已清理半成品。请检查 JAVA_HOME / JDK 是否可用。')
